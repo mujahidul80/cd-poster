@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চুয়াডাঙ্গা বিজয় দিবস ও শীতের পোস্টার স্টুডিও</title>
+    <link rel="icon" type="image/png" href="cd-logo.png">
+    <!-- Curated Bengali Google Fonts for Artistic Calligraphy & Clean Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;600;700&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700;900&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --font-galada: 'Galada', cursive;
+            --font-atma: 'Atma', cursive;
+            --font-hind: 'Hind Siliguri', sans-serif;
+            --font-serif: 'Noto Serif Bengali', serif;
+            --font-tiro: 'Tiro Bangla', serif;
+        }
+
+        body {
+            font-family: var(--font-hind);
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .font-galada { font-family: var(--font-galada); }
+        .font-atma { font-family: var(--font-atma); }
+        .font-hind { font-family: var(--font-hind); }
+        .font-serif-bn { font-family: var(--font-serif); }
+        .font-tiro { font-family: var(--font-tiro); }
+
+        /* Social Media Aspect Ratios */
+        .ratio-square {
+            aspect-ratio: 1 / 1;
+            max-width: 560px;
+        }
+        .ratio-portrait {
+            aspect-ratio: 4 / 5;
+            max-width: 475px;
+        }
+
+        /* Subtle Live Animations */
+        @keyframes sapDropFall {
+            0% { transform: translateY(0px) scale(0.95); opacity: 0.95; }
+            80% { transform: translateY(18px) scale(1); opacity: 0.9; }
+            100% { transform: translateY(25px) scale(0.5); opacity: 0; }
+        }
+        .animate-sap-drop {
+            animation: sapDropFall 2.1s infinite ease-in;
+        }
+
+        @keyframes mistFloatA {
+            0%, 100% { transform: translateX(-14px); }
+            50% { transform: translateX(14px); }
+        }
+        .animate-mist-a {
+            animation: mistFloatA 12s infinite ease-in-out;
+        }
+
+        @keyframes mistFloatB {
+            0%, 100% { transform: translateX(16px); }
+            50% { transform: translateX(-16px); }
+        }
+        .animate-mist-b {
+            animation: mistFloatB 15s infinite ease-in-out;
+        }
+
+        @keyframes vaporRise {
+            0% { transform: translateY(0) scaleX(1); opacity: 0.5; }
+            50% { transform: translateY(-9px) scaleX(1.18); opacity: 0.25; }
+            100% { transform: translateY(-18px) scaleX(0.9); opacity: 0; }
+        }
+        .animate-vapor {
+            animation: vaporRise 3.4s infinite ease-out;
+        }
+
+        /* Draggable & Inline Editable Interactions */
+        .draggable-node {
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+        .draggable-node:active {
+            cursor: grabbing;
+        }
+        [contenteditable="true"]:hover {
+            outline: 1px dashed rgba(255, 255, 255, 0.55);
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
+        [contenteditable="true"]:focus {
+            outline: 2px dashed rgba(253, 224, 71, 0.9);
+            outline-offset: 4px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        input[type="range"] {
+            accent-color: #059669;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Application Bar -->
+    <header class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 shadow-sm flex items-center justify-center shrink-0">
+                    <img src="cd-logo.png" alt="CHUADANGA প্রথম রাজধানী" class="h-7 sm:h-8 w-auto object-contain">
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">বিজয় দিবস ও শীতের পোস্টার স্টুডিও</h1>
+                    <p class="text-xs text-slate-500">১৬ই ডিসেম্বর • খেজুরের রস, পাটালি গুড় ও গ্রামীণ শীতের ভোর</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="resetAll()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                    রিসেট করুন
+                </button>
+                <button id="exportBtn" onclick="exportPosterPNG()" class="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 rounded-xl shadow-md flex items-center gap-2 transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+                    </svg>
+                    <span>PNG ডাউনলোড (1080px)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Feedback Banner -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900/95 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-xl border border-slate-700"></div>
+
+    <!-- Main Studio Layout -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT EDITOR SIDEBAR -->
+        <aside class="order-2 lg:order-1 lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-5 lg:max-h-[calc(100vh-96px)] lg:overflow-y-auto">
+
+            <!-- 1. BACKGROUND SOURCE: CUSTOM PHOTO UPLOAD OR ARTISTIC ILLUSTRATION -->
+            <div class="bg-gradient-to-br from-emerald-50/70 via-white to-amber-50/60 p-3.5 rounded-2xl border border-emerald-200/80 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-900">১. ব্যাকগ্রাউন্ড ছবি বা দৃশ্য</h2>
+                    <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">নিজের ছবি / আর্ট</span>
+                </div>
+
+                <!-- Source Mode Switcher -->
+                <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <button onclick="setBgSource('illustration')" id="src-btn-illustration" class="bg-white text-emerald-800 shadow-sm text-xs font-bold py-2 px-2 rounded-lg transition">
+                        শিল্পীর আঁকা দৃশ্য
+                    </button>
+                    <button onclick="setBgSource('photo')" id="src-btn-photo" class="text-slate-600 hover:text-slate-900 text-xs font-bold py-2 px-2 rounded-lg transition">
+                        নিজের ছবি দিয়ে তৈরি
+                    </button>
+                </div>
+
+                <!-- Custom Photo Upload Box -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <label class="flex-1 cursor-pointer bg-white hover:bg-emerald-50/60 border-2 border-dashed border-emerald-400/80 rounded-xl px-3 py-2.5 text-center transition">
+                            <div class="flex items-center justify-center gap-2 text-xs font-bold text-emerald-800">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span id="bgUploadLabel">নিজের খেজুর গাছ, রস বা গ্রামের ছবি দিন</span>
+                            </div>
+                            <input type="file" id="bgPhotoInput" accept="image/*" onchange="onBgPhotoUpload(event)" class="hidden">
+                        </label>
+                        <button id="clearBgPhotoBtn" onclick="clearBgPhoto()" class="hidden px-3 py-2.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 rounded-xl">
+                            মুছুন
+                        </button>
+                    </div>
+
+                    <!-- Custom Photo Adjustments (Visible when photo mode is active) -->
+                    <div id="customPhotoControls" class="hidden bg-white p-3 rounded-xl border border-slate-200 space-y-2.5">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-0.5">
+                                    <span>ছবির জুম (Zoom)</span>
+                                    <span id="photoZoomVal" class="text-emerald-700 font-bold">১০০%</span>
+                                </div>
+                                <input type="range" id="ctrl-photo-zoom" min="60" max="220" value="100" oninput="updatePhotoAdjustments()" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-0.5">
+                                    <span>উজ্জ্বলতা (Brightness)</span>
+                                    <span id="photoBrightVal" class="text-emerald-700 font-bold">৯৫%</span>
+                                </div>
+                                <input type="range" id="ctrl-photo-bright" min="45" max="145" value="95" oninput="updatePhotoAdjustments()" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-0.5">
+                                    <span>ডানে-বামে (Pan X)</span>
+                                    <span id="photoPanXVal" class="text-slate-500">০%</span>
+                                </div>
+                                <input type="range" id="ctrl-photo-panx" min="-50" max="50" value="0" oninput="updatePhotoAdjustments()" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-0.5">
+                                    <span>উপরে-নিচে (Pan Y)</span>
+                                    <span id="photoPanYVal" class="text-slate-500">০%</span>
+                                </div>
+                                <input type="range" id="ctrl-photo-pany" min="-50" max="50" value="0" oninput="updatePhotoAdjustments()" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-0.5">
+                                    <span>কনট্রাস্ট ও উষ্ণতা</span>
+                                    <span id="photoWarmthVal" class="text-amber-700 font-bold">২০%</span>
+                                </div>
+                                <input type="range" id="ctrl-photo-warmth" min="0" max="80" value="20" oninput="updatePhotoAdjustments()" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-0.5">
+                                    <span>বিজয় লাল-সবুজ আভা</span>
+                                    <span id="photoVictoryTintVal" class="text-red-600 font-bold">৩৫%</span>
+                                </div>
+                                <input type="range" id="ctrl-photo-victory" min="0" max="90" value="35" oninput="updatePhotoAdjustments()" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-1 border-t border-slate-100">
+                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="chk-photo-mist" checked onchange="togglePhotoOverlays()" class="rounded text-emerald-600">
+                                <span>শীতের কুয়াশা স্তর</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="chk-photo-vignette" checked onchange="togglePhotoOverlays()" class="rounded text-emerald-600">
+                                <span>সিনেমাটিক ভিনিয়েট</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Built-in Scene Mood Selector (Shown in Illustration Mode) -->
+                <div id="illustrationMoodGrid" class="grid grid-cols-3 gap-2">
+                    <button onclick="applyMood('golden')" id="mood-btn-golden" class="mood-card ring-2 ring-emerald-600 bg-emerald-50/40 p-2 rounded-xl border border-slate-200 text-left transition">
+                        <div class="w-full h-6 rounded-lg bg-gradient-to-b from-teal-950 via-amber-700 to-amber-100 mb-1 shadow-inner"></div>
+                        <span class="block text-[11px] font-bold text-slate-800 leading-tight">কুয়াশাচ্ছন্ন সোনালী ভোর</span>
+                    </button>
+                    <button onclick="applyMood('morning')" id="mood-btn-morning" class="mood-card p-2 rounded-xl border border-slate-200 text-left transition hover:bg-slate-50">
+                        <div class="w-full h-6 rounded-lg bg-gradient-to-b from-emerald-950 via-teal-600 to-slate-100 mb-1 shadow-inner"></div>
+                        <span class="block text-[11px] font-bold text-slate-800 leading-tight">শিশিরভেজা শীতের সকাল</span>
+                    </button>
+                    <button onclick="applyMood('moonlit')" id="mood-btn-moonlit" class="mood-card p-2 rounded-xl border border-slate-200 text-left transition hover:bg-slate-50">
+                        <div class="w-full h-6 rounded-lg bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-400 mb-1 relative overflow-hidden shadow-inner">
+                            <span class="absolute right-2 top-1 w-2 h-2 rounded-full bg-amber-100"></span>
+                        </div>
+                        <span class="block text-[11px] font-bold text-slate-800 leading-tight">জ্যোৎস্না ও খেজুর রস</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. BRAND LOGO UPLOAD & CUSTOMIZATION -->
+            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600">২. ব্র্যান্ড লোগো ও পরিচয়</h2>
+                    <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="chk-brand" checked onchange="toggleElement('draggable-brand-pill', this.checked)" class="rounded text-emerald-600">
+                        <span>দেখান</span>
+                    </label>
+                </div>
+
+                <!-- Logo Upload Button -->
+                <div class="flex items-center gap-2">
+                    <label class="flex-1 cursor-pointer bg-white hover:bg-slate-100 border border-dashed border-slate-300 rounded-xl px-3 py-2 text-center text-xs font-bold text-slate-700 transition">
+                        <span>+ লোগো আপলোড করুন (PNG / JPG / SVG)</span>
+                        <input type="file" id="logoFileInput" accept="image/*" onchange="onLogoUpload(event)" class="hidden">
+                    </label>
+                    <button id="clearLogoBtn" onclick="clearLogo()" class="px-2.5 py-2 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-xl">
+                        মুছুন
+                    </button>
+                </div>
+
+                <!-- Logo Shape, Size & Backdrop Controls -->
+                <div id="logoCustomizationBox" class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-2.5">
+                    <div class="grid grid-cols-2 gap-2.5 items-center">
+                        <div>
+                            <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-0.5">
+                                <span>লোগোর আকার</span>
+                                <span id="logoPxVal" class="text-emerald-700 font-bold">৩২px</span>
+                            </div>
+                            <input type="range" id="ctrl-logosize" min="24" max="110" value="32" oninput="resizeLogo(this.value)" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">লোগোর আকৃতি (Shape)</label>
+                            <select id="ctrl-logoshape" onchange="updateLogoShape(this.value)" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 font-medium">
+                                <option value="circle">গোল (Circle)</option>
+                                <option value="rounded">রাউন্ডেড (Rounded)</option>
+                                <option value="square">বর্গাকার (Square)</option>
+                                <option value="frameless" selected>ফ্রেমহীন স্বচ্ছ (Transparent)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">ব্র্যান্ডের নাম / শুভেচ্ছান্তে</label>
+                        <input type="text" id="ctrl-brand" oninput="updateText('poster-brand-label', this.value)" value="Created by চুয়াডাঙ্গা প্রথম রাজধানী" class="w-full text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="আপনার ব্র্যান্ডের নাম">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">ব্যাজ ব্যাকগ্রাউন্ড স্টাইল</label>
+                        <select id="ctrl-brand-style" onchange="updateBrandBadgeStyle(this.value)" class="w-full text-xs bg-white border border-slate-200 rounded-xl px-2.5 py-2 font-medium">
+                            <option value="dark-glass">ডার্ক গ্লাস পিল</option>
+                            <option value="light-glass" selected>হালকা সাদা গ্লাস পিল</option>
+                            <option value="clean-transparent">ব্যাকগ্রাউন্ডহীন স্বচ্ছ</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. COHESIVE TYPOGRAPHY & TEXT STYLING -->
+            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600">৩. টেক্সট ও ফন্ট কন্ট্রোল</h2>
+                    <span class="text-[11px] text-emerald-700 font-medium">ক্লিক করে এডিট/ড্র্যাগ করুন</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">মূল শিরোনাম</label>
+                    <input type="text" id="ctrl-title" oninput="updateText('poster-title', this.value)" value="বিজয়ের ভোরে চুয়াডাঙ্গার মিষ্টি ঐতিহ্য" class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">উপ-শিরোনাম</label>
+                    <input type="text" id="ctrl-subtitle" oninput="updateText('poster-subtitle', this.value)" value="১৬ই ডিসেম্বর — মহান বিজয় দিবস" class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">বাংলা ফন্ট স্টাইল</label>
+                        <select id="ctrl-font" onchange="updateFontFamily(this.value)" class="w-full text-xs bg-white border border-slate-200 rounded-xl px-2.5 py-2 font-medium">
+                            <option value="font-galada" selected>ক্যালিগ্রাফি (Galada)</option>
+                            <option value="font-serif-bn">ঐতিহ্যবাহী (Noto Serif)</option>
+                            <option value="font-tiro">ক্লাসিক বাংলা (Tiro Bangla)</option>
+                            <option value="font-atma">শৈল্পিক (Atma)</option>
+                            <option value="font-hind">আধুনিক (Hind Siliguri)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">লেখার অবস্থান (Alignment)</label>
+                        <div class="grid grid-cols-3 gap-1 bg-white p-1 rounded-xl border border-slate-200">
+                            <button onclick="setTextAlign('left')" id="align-left" class="align-btn bg-emerald-600 text-white text-xs py-1 rounded-lg font-semibold">বামে</button>
+                            <button onclick="setTextAlign('center')" id="align-center" class="align-btn text-slate-600 text-xs py-1 rounded-lg font-semibold hover:bg-slate-100">মাঝে</button>
+                            <button onclick="setTextAlign('right')" id="align-right" class="align-btn text-slate-600 text-xs py-1 rounded-lg font-semibold hover:bg-slate-100">ডানে</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                            <span>লেখার আকার</span>
+                            <span id="fontSizeVal" class="text-emerald-700 font-bold">৩৬px</span>
+                        </div>
+                        <input type="range" id="ctrl-fontsize" min="24" max="50" value="36" oninput="updateFontSize(this.value)" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">লেখার ব্যাকড্রপ ও আভা</label>
+                        <select id="ctrl-backdrop" onchange="updateTextBackdrop(this.value)" class="w-full text-xs bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
+                            <option value="warm-glow" selected>উষ্ণ কুয়াশা আভা (Soft Glow)</option>
+                            <option value="frosted-glass">ফ্রস্টেড গ্লাস কার্ড</option>
+                            <option value="gradient-scrim">ডার্ক গ্রেডিয়েন্ট স্ক্রিম</option>
+                            <option value="clean-shadow">স্বচ্ছ ছায়া (Clean Shadow)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">লেখার রঙ থিম</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="setTextColor('#fef3c7', '#fde68a', this)" class="color-swatch ring-2 ring-offset-1 ring-emerald-600 px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 text-[11px] font-bold border border-amber-300">সোনালী পাটালি</button>
+                        <button onclick="setTextColor('#ffffff', '#86efac', this)" class="color-swatch px-2.5 py-1 rounded-full bg-emerald-900 text-white text-[11px] font-bold border border-emerald-700">বিজয় লাল-সবুজ</button>
+                        <button onclick="setTextColor('#f8fafc', '#bae6fd', this)" class="color-swatch px-2.5 py-1 rounded-full bg-slate-700 text-sky-100 text-[11px] font-bold border border-slate-500">শীতের কুয়াশা</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. ATMOSPHERE, ELEMENTS & POSTER RATIO -->
+            <div class="space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">৪. কুয়াশা, উপাদান ও পোস্টার সাইজ</h2>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                            <span>কুয়াশার ঘনত্ব</span>
+                            <span id="fogVal" class="text-emerald-700 font-bold">৭৫%</span>
+                        </div>
+                        <input type="range" id="ctrl-fog" min="0" max="100" value="75" oninput="updateFogLevel(this.value)" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                            <span>শিশির ও রসের ফোঁটা</span>
+                            <span id="dewVal" class="text-emerald-700 font-bold">৮৫%</span>
+                        </div>
+                        <input type="range" id="ctrl-dew" min="0" max="100" value="85" oninput="updateDewLevel(this.value)" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+
+                <div id="illustrationElementsToggles" class="flex flex-wrap gap-2">
+                    <label class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                        <input type="checkbox" id="chk-memorial" checked onchange="toggleElement('layer-memorial', this.checked)" class="rounded text-emerald-600">
+                        <span>জাতীয় স্মৃতিসৌধ</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                        <input type="checkbox" id="chk-gachi" checked onchange="toggleElement('layer-gachi', this.checked)" class="rounded text-emerald-600">
+                        <span>গাছি</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                        <input type="checkbox" id="chk-gur" checked onchange="toggleElement('layer-foreground-stilllife', this.checked)" class="rounded text-emerald-600">
+                        <span>পাটালি গুড় ও রসের কলস</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                        <input type="checkbox" id="chk-frame" checked onchange="toggleElement('poster-traditional-border', this.checked)" class="rounded text-emerald-600">
+                        <span>ঐতিহ্যবাহী বর্ডার</span>
+                    </label>
+                </div>
+
+                <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-600">পোস্টার অনুপাত:</span>
+                    <div class="flex gap-1.5">
+                        <button onclick="setAspectRatio('square')" id="btn-ratio-square" class="ratio-pill ring-2 ring-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-800">
+                            1:1 (1080×1080)
+                        </button>
+                        <button onclick="setAspectRatio('portrait')" id="btn-ratio-portrait" class="ratio-pill px-3 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">
+                            4:5 (1080×1350)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT LIVE POSTER STAGE -->
+        <section class="order-1 lg:order-2 lg:col-span-7 lg:sticky lg:top-24 flex flex-col items-center justify-center w-full">
+            <div class="mb-2.5 flex items-center gap-2 text-xs text-slate-500">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>লাইভ ক্যানভাস — লেখা বা ব্র্যান্ড লোগো মাউস/আঙুল দিয়ে টেনে যেকোনো জায়গায় বসান</span>
+            </div>
+
+            <!-- POSTER ARTBOARD -->
+            <div id="posterArtboard" class="ratio-square relative w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-300/70 select-none flex flex-col justify-between bg-[#0b2528]">
+
+                <!-- LAYER 1A: PAINTERLY ATMOSPHERIC SKY & VOLUMETRIC LIGHT CANVAS -->
+                <canvas id="atmosphereCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+                <!-- LAYER 1B: CUSTOM UPLOADED BACKGROUND PHOTO STAGE -->
+                <div id="customPhotoLayer" class="hidden absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+                    <img id="customBgImage" src="" alt="Custom Background" class="w-full h-full object-cover origin-center transition-transform duration-75" style="transform: translate(0%, 0%) scale(1); filter: brightness(0.95) contrast(1.06) sepia(0.2);">
+                    <!-- Victory Day Red-Green Atmospheric Glow Overlay -->
+                    <div id="customVictoryTintOverlay" class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 82% 18%, rgba(220, 38, 38, 0.35), transparent 52%), linear-gradient(180deg, rgba(6, 78, 59, 0.38) 0%, rgba(15, 23, 42, 0.15) 50%, rgba(6, 78, 59, 0.55) 100%); opacity: 0.35;"></div>
+                    <!-- Winter Morning Mist Overlay -->
+                    <div id="customMistOverlay" class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(241, 245, 249, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(241, 245, 249, 0.52) 100%); opacity: 0.75;"></div>
+                    <!-- Subtle Cinematic Vignette -->
+                    <div id="customVignetteOverlay" class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle, rgba(0,0,0,0) 54%, rgba(2,6,23,0.52) 100%);"></div>
+                </div>
+
+                <!-- LAYER 2: HIGH-DETAIL LAYERED RURAL CHUADANGA & VICTORY ILLUSTRATION SVG -->
+                <svg id="illustrationSvg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" class="absolute inset-0 w-full h-full pointer-events-none">
+                    <defs>
+                        <!-- Volumetric Sunbeam Gradient -->
+                        <linearGradient id="sunBeamGrad" x1="0.85" y1="0.1" x2="0.15" y2="0.85">
+                            <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.34"/>
+                            <stop offset="55%" stop-color="#fde68a" stop-opacity="0.12"/>
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                        </linearGradient>
+
+                        <!-- Victory Mist Glow behind Smriti Soudho -->
+                        <radialGradient id="victoryReflectionGrad" cx="50%" cy="60%" r="55%">
+                            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.46"/>
+                            <stop offset="50%" stop-color="#10b981" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                        </radialGradient>
+
+                        <!-- Mist Layers -->
+                        <linearGradient id="mistBankUpper" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.04"/>
+                            <stop offset="50%" stop-color="#f1f5f9" stop-opacity="0.52"/>
+                            <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.88"/>
+                        </linearGradient>
+
+                        <linearGradient id="mistBankLower" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+                            <stop offset="48%" stop-color="#f8fafc" stop-opacity="0.62"/>
+                            <stop offset="100%" stop-color="#f1f5f9" stop-opacity="0.94"/>
+                        </linearGradient>
+
+                        <!-- Rich Date Palm Bark Gradient -->
+                        <linearGradient id="palmBarkMain" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#1f140f"/>
+                            <stop offset="42%" stop-color="#473125"/>
+                            <stop offset="78%" stop-color="#332219"/>
+                            <stop offset="100%" stop-color="#170f0b"/>
+                        </linearGradient>
+
+                        <!-- Terracotta Clay Pot Shading -->
+                        <radialGradient id="terracottaPot" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#f59e0b"/>
+                            <stop offset="45%" stop-color="#b45309"/>
+                            <stop offset="85%" stop-color="#7c2d12"/>
+                            <stop offset="100%" stop-color="#431407"/>
+                        </radialGradient>
+
+                        <!-- Patali Gur (Golden Date Jaggery) Shading -->
+                        <linearGradient id="pataliGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#d97706"/>
+                            <stop offset="50%" stop-color="#92400e"/>
+                            <stop offset="100%" stop-color="#451a03"/>
+                        </linearGradient>
+
+                        <!-- Bamboo Mat (পাটি) Gradient -->
+                        <linearGradient id="bambooMatGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#d97706"/>
+                            <stop offset="50%" stop-color="#b45309"/>
+                            <stop offset="100%" stop-color="#78350f"/>
+                        </linearGradient>
+
+                        <!-- Banana Leaf Gradient -->
+                        <linearGradient id="leafGreenGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#14532d"/>
+                            <stop offset="45%" stop-color="#16a34a"/>
+                            <stop offset="85%" stop-color="#15803d"/>
+                            <stop offset="100%" stop-color="#052e16"/>
+                        </linearGradient>
+
+                        <!-- Fresh Sap Liquid -->
+                        <linearGradient id="freshRoshGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                            <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.92"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- VOLUMETRIC SUNBEAMS FILTERING THROUGH FOG -->
+                    <g id="volumetric-rays">
+                        <polygon points="480,60 560,110 210,480 60,440" fill="url(#sunBeamGrad)"/>
+                        <polygon points="440,35 510,75 110,420 -20,360" fill="url(#sunBeamGrad)" opacity="0.75"/>
+                    </g>
+
+                    <!-- DISTANT TREELINE & VILLAGE HORIZON -->
+                    <path d="M0 368 Q 95 344 195 362 T 395 352 T 600 364 L 600 600 L 0 600 Z" fill="#0d2b26" opacity="0.5"/>
+                    <path d="M0 392 Q 160 372 320 388 T 600 378 L 600 600 L 0 600 Z" fill="#091f1c" opacity="0.68"/>
+
+                    <!-- NATIONAL MARTYRS' MEMORIAL (জাতীয় স্মৃতিসৌধ) WITH MISTY RED-GREEN REFLECTION -->
+                    <g id="layer-memorial" opacity="0.84">
+                        <ellipse cx="152" cy="336" rx="135" ry="78" fill="url(#victoryReflectionGrad)"/>
+                        <g transform="translate(82, 212) scale(0.84)">
+                            <!-- Subtle Red Sun Halo behind Monument -->
+                            <circle cx="84" cy="86" r="28" fill="#dc2626" opacity="0.55"/>
+                            <!-- 7 Iconic Planes -->
+                            <polygon points="84,0 66,152 102,152" fill="#0b2426" opacity="0.94"/>
+                            <polygon points="84,18 52,152 116,152" fill="#0e2d2f" opacity="0.84"/>
+                            <polygon points="84,36 38,152 130,152" fill="#113638" opacity="0.74"/>
+                            <polygon points="84,54 24,152 144,152" fill="#143f42" opacity="0.64"/>
+                            <polygon points="84,72 11,152 157,152" fill="#18494c" opacity="0.54"/>
+                            <polygon points="84,90 -1,152 169,152" fill="#1c5356" opacity="0.44"/>
+                            <polygon points="84,108 -12,152 180,152" fill="#215d61" opacity="0.34"/>
+                        </g>
+                    </g>
+
+                    <!-- MIDGROUND LUSH DATE PALM GROVE & CLIMBING GACHI (খেজুর বাগান ও গাছি) -->
+                    <g id="layer-grove">
+                        <!-- Distant Palm 1 -->
+                        <g transform="translate(228, 224) scale(0.56)" opacity="0.52">
+                            <path d="M56 300 Q 68 175 48 56" stroke="#122e28" stroke-width="15" stroke-linecap="round" fill="none"/>
+                            <path d="M48 56 Q 6 32 -18 74 M48 56 Q 18 8 -2 36 M48 56 Q 94 26 118 68 M48 56 Q 84 6 106 34" stroke="#122e28" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                            <circle cx="62" cy="98" r="11" fill="#7c2d12"/>
+                        </g>
+
+                        <!-- Midground Hero Palm with Climbing Gachi (গাছি) -->
+                        <g transform="translate(302, 184) scale(0.78)" opacity="0.82">
+                            <path d="M60 325 Q 44 185 65 56" stroke="#102922" stroke-width="16" stroke-linecap="round" fill="none"/>
+                            <!-- Feathered Crown -->
+                            <path d="M65 56 Q 10 28 -20 75 M65 56 Q 22 4 0 36 M65 56 Q 114 25 142 68 M65 56 Q 102 4 126 34 M65 56 Q 64 0 68 -8" stroke="#102922" stroke-width="6" stroke-linecap="round" fill="none"/>
+                            <!-- Hanging Clay Pot -->
+                            <circle cx="47" cy="102" r="13" fill="#9a3412"/>
+
+                            <!-- TRADITIONAL GACHI (গাছি) WITH WAIST ROPE & RED GAMCHA -->
+                            <g id="layer-gachi" transform="translate(28, 122)">
+                                <!-- Jute Waist Rope around Tree Trunk -->
+                                <path d="M12 18 Q 27 24 38 14" stroke="#f59e0b" stroke-width="2.6" fill="none"/>
+                                <!-- Head & Red Victory Gamcha -->
+                                <circle cx="8" cy="4" r="5.5" fill="#09151e"/>
+                                <path d="M3 2 Q 8 -1.5 13 2" stroke="#ef4444" stroke-width="2.2" fill="none"/>
+                                <!-- Torso & Arms -->
+                                <path d="M8 10 L 12 26 M 9 13 L 25 10 M 9 17 L 24 18" stroke="#09151e" stroke-width="4.4" stroke-linecap="round"/>
+                                <!-- Braced Legs -->
+                                <path d="M12 25 L 23 34 L 19 43 M 11 26 L 18 38 L 13 47" stroke="#09151e" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                                <!-- Hanging Sap Gourd/Pot at Waist -->
+                                <ellipse cx="3" cy="25" rx="4" ry="5.5" fill="#92400e"/>
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- MIDGROUND FLOATING WINTER MIST -->
+                    <path id="mist-layer-upper" class="animate-mist-a" d="M-40 388 Q 145 344 315 385 T 650 365 L 650 600 L -40 600 Z" fill="url(#mistBankUpper)" opacity="0.78"/>
+
+                    <!-- FOREGROUND HERO DATE PALM TREE (খেজুর গাছ, গাছ কাটা অংশ, নলি ও বিজয় ফিতা বাঁধা রসের হাঁড়ি) -->
+                    <g transform="translate(402, 82)">
+                        <!-- Textured Trunk -->
+                        <path d="M94 505 Q 72 295 92 94" stroke="url(#palmBarkMain)" stroke-width="30" stroke-linecap="round" fill="none"/>
+                        <!-- Carved Diamond Bark Texture -->
+                        <path d="M80 176 L 100 188 M 100 176 L 80 188 M 78 216 L 98 228 M 98 216 L 78 228 M 76 256 L 96 268 M 96 256 L 76 268 M 76 296 L 96 308 M 96 296 L 76 308 M 77 336 L 97 348 M 97 336 L 77 348" stroke="#140c08" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>
+
+                        <!-- Shaved White Crown Cut (গাছ কাটা অংশ) -->
+                        <path d="M78 114 Q 90 128 103 111 L 101 145 Q 89 156 78 140 Z" fill="#fef3c7" opacity="0.95"/>
+                        <path d="M80 122 L 90 137 L 100 121" stroke="#d97706" stroke-width="2.2" fill="none"/>
+
+                        <!-- Bamboo Spout (নলি) -->
+                        <path d="M88 137 L 55 156" stroke="#d97706" stroke-width="4.8" stroke-linecap="round"/>
+
+                        <!-- Red-Green Victory Ribbon & Jute Rope around Trunk -->
+                        <path d="M77 147 Q 90 156 104 146" stroke="#16a34a" stroke-width="4.8" fill="none"/>
+                        <path d="M79 149 Q 90 157 102 148" stroke="#dc2626" stroke-width="2.4" fill="none"/>
+                        <line x1="79" y1="150" x2="53" y2="170" stroke="#f5f5f4" stroke-width="2.2"/>
+
+                        <!-- Hanging Terracotta Sap Pot (রসের মাটির হাঁড়ি) -->
+                        <g transform="translate(28, 164)">
+                            <ellipse cx="24" cy="25" rx="21" ry="23" fill="url(#terracottaPot)"/>
+                            <ellipse cx="24" cy="5" rx="14" ry="4.2" fill="#7c2d12" stroke="#fde68a" stroke-width="1.2"/>
+                            <!-- Victory Ribbon Band on Pot -->
+                            <path d="M4 23 Q 24 30 44 23" stroke="#16a34a" stroke-width="3.6" fill="none"/>
+                            <path d="M5 26 Q 24 33 43 26" stroke="#dc2626" stroke-width="2.2" fill="none"/>
+                        </g>
+
+                        <!-- Glistening Falling Sap Droplets (ফোঁটায় ফোঁটায় রস পড়া) -->
+                        <g id="layer-sap-drops">
+                            <path class="animate-sap-drop" d="M54 157 C54 157 50 164 54 167 C58 164 54 157 54 157 Z" fill="#ffffff"/>
+                            <circle cx="54" cy="156" r="2.4" fill="#fef3c7"/>
+                        </g>
+
+                        <!-- Lush Feathered Date Palm Fronds -->
+                        <g stroke="#0e291f" stroke-linecap="round" fill="none">
+                            <path d="M92 94 Q 24 52 -22 118" stroke-width="8.5"/>
+                            <path d="M92 94 Q 34 20 2 64" stroke-width="7.8"/>
+                            <path d="M92 94 Q 68 6 54 32" stroke-width="7.2"/>
+                            <path d="M92 94 Q 116 8 134 36" stroke-width="7.2"/>
+                            <path d="M92 94 Q 150 24 185 70" stroke-width="7.8"/>
+                            <path d="M92 94 Q 160 58 198 124" stroke-width="8.5"/>
+                        </g>
+                        <!-- Detailed Palm Leaflets -->
+                        <g stroke="#163d2e" stroke-width="2.5" stroke-linecap="round">
+                            <line x1="46" y1="73" x2="32" y2="96"/>
+                            <line x1="25" y1="84" x2="10" y2="108"/>
+                            <line x1="5" y1="98" x2="-9" y2="123"/>
+                            <line x1="138" y1="73" x2="152" y2="96"/>
+                            <line x1="158" y1="85" x2="173" y2="110"/>
+                        </g>
+                    </g>
+
+                    <!-- FOREGROUND DENSE WINTER MIST -->
+                    <path id="mist-layer-lower" class="animate-mist-b" d="M-30 448 Q 180 410 360 448 T 640 430 L 640 600 L -30 600 Z" fill="url(#mistBankLower)" opacity="0.75"/>
+
+                    <!-- FOREGROUND STILL LIFE: BAMBOO MAT (পাটি), BANANA LEAF (কলাপাতা), PATALI GUR & FRESH SAP -->
+                    <g id="layer-foreground-stilllife" transform="translate(18, 434)">
+                        <!-- Soft Ground Shadow -->
+                        <ellipse cx="182" cy="142" rx="176" ry="18" fill="#09151e" opacity="0.28"/>
+
+                        <!-- Rustic Woven Bamboo Mat (পাটি) -->
+                        <path d="M4 134 Q 180 116 358 134 L 344 148 Q 180 134 18 148 Z" fill="url(#bambooMatGrad)" stroke="#78350f" stroke-width="1"/>
+                        <path d="M22 138 Q 180 124 340 138" stroke="#fde68a" stroke-width="1" stroke-dasharray="6 4" fill="none" opacity="0.55"/>
+
+                        <!-- Fresh Banana Leaf (কলাপাতা) -->
+                        <path d="M16 124 Q 104 100 214 108 Q 302 114 344 128 Q 280 142 180 140 Q 78 138 16 124 Z" fill="url(#leafGreenGrad)"/>
+                        <path d="M20 124 Q 180 121 340 128" stroke="#86efac" stroke-width="1.6" fill="none" opacity="0.65"/>
+
+                        <!-- 1. Terracotta Pitcher Overflowing with Fresh Sap (রসের কলস) -->
+                        <g transform="translate(30, 34)">
+                            <ellipse cx="44" cy="58" rx="35" ry="31" fill="url(#terracottaPot)"/>
+                            <path d="M25 33 Q 44 40 63 33 L 58 22 Q 44 26 30 22 Z" fill="#9a3412"/>
+                            <ellipse cx="44" cy="22" rx="19" ry="5.5" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+                            <!-- Victory Ribbon on Pitcher -->
+                            <path d="M11 54 Q 44 64 77 54" stroke="#16a34a" stroke-width="4.2" fill="none"/>
+                            <path d="M12 58 Q 44 68 76 58" stroke="#dc2626" stroke-width="2.4" fill="none"/>
+                            <!-- Cool Morning Vapor -->
+                            <path class="animate-vapor" d="M35 14 Q 31 4 37 -5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <path class="animate-vapor" d="M51 12 Q 55 2 49 -7" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        </g>
+
+                        <!-- 2. Chilled Glass of Fresh Khejurer Rosh (এক গ্লাস টাটকা রস) -->
+                        <g transform="translate(124, 68)">
+                            <polygon points="4,4 36,4 31,50 9,50" fill="#e0f2fe" fill-opacity="0.45" stroke="#ffffff" stroke-width="1.6"/>
+                            <polygon points="6,13 34,13 30,48 10,48" fill="url(#freshRoshGrad)"/>
+                            <ellipse cx="20" cy="4" rx="16" ry="2.6" fill="none" stroke="#ffffff" stroke-width="1.3"/>
+                            <!-- Dew Condensation on Glass -->
+                            <circle cx="13" cy="24" r="1.3" fill="#ffffff"/>
+                            <circle cx="26" cy="31" r="1.5" fill="#ffffff"/>
+                            <circle cx="17" cy="39" r="1.2" fill="#ffffff"/>
+                        </g>
+
+                        <!-- 3. Golden-Brown Chuadanga Patali Gur Blocks (পাটালি গুড়) -->
+                        <g transform="translate(176, 74)">
+                            <!-- Whole Round Patali Gur -->
+                            <ellipse cx="50" cy="22" rx="36" ry="15" fill="#78350f"/>
+                            <path d="M14 22 L 14 35 A 36 15 0 0 0 86 35 L 86 22 Z" fill="url(#pataliGoldGrad)"/>
+                            <ellipse cx="50" cy="22" rx="36" ry="15" fill="#d97706"/>
+                            <circle cx="38" cy="20" r="1.6" fill="#fef3c7" opacity="0.45"/>
+                            <circle cx="58" cy="24" r="1.8" fill="#fef3c7" opacity="0.4"/>
+
+                            <!-- Broken Rich Chunk of Patali Gur -->
+                            <path d="M72 28 L 112 24 L 122 39 L 101 48 L 68 43 Z" fill="#92400e" stroke="#451a03" stroke-width="1"/>
+                            <path d="M72 28 L 112 24 L 105 35 L 70 37 Z" fill="#f59e0b" opacity="0.88"/>
+                        </g>
+                    </g>
+
+                    <!-- SPARKLING DEW DROPS ON GRASS & AIR (শিশির কণা) -->
+                    <g id="layer-dew-sparkles" fill="#ffffff" opacity="0.85">
+                        <circle cx="62" cy="108" r="2.2"/>
+                        <circle cx="148" cy="72" r="1.7"/>
+                        <circle cx="242" cy="128" r="2.5"/>
+                        <circle cx="332" cy="86" r="1.8"/>
+                        <circle cx="388" cy="162" r="2.1"/>
+                        <circle cx="108" cy="212" r="1.7"/>
+                        <circle cx="292" cy="244" r="2.3"/>
+                        <circle cx="524" cy="208" r="1.9"/>
+                        <circle cx="44" cy="312" r="2.1"/>
+                        <circle cx="218" cy="336" r="1.6"/>
+                        <circle cx="364" cy="322" r="2.2"/>
+                        <!-- Dew on foreground grass blades -->
+                        <circle cx="395" cy="568" r="2.6" fill="#fef08a"/>
+                        <circle cx="430" cy="576" r="2.2" fill="#ffffff"/>
+                        <circle cx="545" cy="564" r="2.5" fill="#fef08a"/>
+                    </g>
+                </svg>
+
+                <!-- LAYER 3: SUBTLE TRADITIONAL BENGALI ALPANA/ORNAMENTAL CORNER FRAME -->
+                <div id="poster-traditional-border" class="absolute inset-3 rounded-xl border border-amber-200/30 pointer-events-none z-10">
+                    <div class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-amber-300/65 rounded-tl-lg"></div>
+                    <div class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-amber-300/65 rounded-tr-lg"></div>
+                    <div class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-amber-300/65 rounded-bl-lg"></div>
+                    <div class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-amber-300/65 rounded-br-lg"></div>
+                </div>
+
+                <!-- LAYER 4: HARMONIOUS DRAGGABLE & INLINE-EDITABLE TYPOGRAPHY BLOCK -->
+                <div id="draggable-typography-box" class="draggable-node relative z-20 m-5 sm:m-7 p-4 sm:p-5 rounded-2xl max-w-[88%] flex flex-col items-start text-left transition-all duration-200" style="background: radial-gradient(ellipse at top left, rgba(6, 28, 30, 0.62) 0%, rgba(6, 28, 30, 0.25) 65%, transparent 100%);">
+                    <!-- Minimal Victory Pill -->
+                    <div id="poster-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-red-700/90 to-emerald-800/90 border border-amber-200/30 shadow-md mb-2.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+                        <span class="font-hind text-[11px] sm:text-xs font-semibold text-amber-50 tracking-wide">১৬ই ডিসেম্বর • চুয়াডাঙ্গা</span>
+                    </div>
+
+                    <!-- Main Calligraphic Title -->
+                    <h2 id="poster-title" contenteditable="true" oninput="syncControl('ctrl-title', this.innerText)" class="font-galada leading-[1.28] tracking-normal drop-shadow-[0_4px_14px_rgba(0,0,0,0.75)]" style="font-size: 36px; color: #fef3c7;">
+                        বিজয়ের ভোরে চুয়াডাঙ্গার মিষ্টি ঐতিহ্য
+                    </h2>
+
+                    <!-- Ornamental Divider Line -->
+                    <div id="poster-divider" class="my-2 flex items-center gap-2 w-40 opacity-85">
+                        <span class="h-[1.5px] flex-1 bg-gradient-to-r from-amber-300 to-transparent"></span>
+                        <span class="w-1.5 h-1.5 rotate-45 bg-red-400"></span>
+                        <span class="h-[1.5px] flex-1 bg-gradient-to-l from-amber-300 to-transparent"></span>
+                    </div>
+
+                    <!-- Cohesive Subtitle -->
+                    <p id="poster-subtitle" contenteditable="true" oninput="syncControl('ctrl-subtitle', this.innerText)" class="font-serif-bn text-sm sm:text-base font-bold tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]" style="color: #fde68a;">
+                        ১৬ই ডিসেম্বর — মহান বিজয় দিবস
+                    </p>
+                </div>
+
+                <!-- LAYER 5: SLEEK DRAGGABLE BRAND BADGE & LOGO -->
+                <div id="draggable-brand-pill" class="draggable-node relative z-20 px-5 sm:px-7 pb-5 flex items-end justify-end">
+                    <div id="brandBadgeInner" class="inline-flex items-center gap-2.5 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white shadow-xl transition-all">
+                        <img id="poster-brand-logo" src="cd-logo.png" alt="CHUADANGA প্রথম রাজধানী" style="height: 32px; width: auto;" class="object-contain shrink-0">
+                        <span id="poster-brand-label" contenteditable="true" oninput="syncControl('ctrl-brand', this.innerText)" class="font-hind text-[10px] sm:text-[11px] font-semibold text-slate-800 tracking-wide px-0.5">
+                            Created by চুয়াডাঙ্গা প্রথম রাজধানী
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Subtle User-Friendly Footer -->
+    <footer class="bg-white border-t border-slate-200 py-3 px-4 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <img src="cd-logo.png" alt="CHUADANGA প্রথম রাজধানী" class="h-5 w-auto object-contain">
+                <span>Created by <strong class="text-slate-700 font-semibold">চুয়াডাঙ্গা প্রথম রাজধানী</strong></span>
+            </div>
+            <span class="text-[11px] text-slate-400">১৬ই ডিসেম্বর • বিজয় দিবস পোস্টার স্টুডিও</span>
+        </div>
+    </footer>
+
+    <script>
+        // Current Editor State
+        const state = {
+            bgSource: 'illustration', // 'illustration' | 'photo'
+            customPhotoDataUrl: '',
+            photoZoom: 100,
+            photoPanX: 0,
+            photoPanY: 0,
+            photoBrightness: 95,
+            photoWarmth: 20,
+            photoVictoryTint: 35,
+            mood: 'golden',
+            title: 'বিজয়ের ভোরে চুয়াডাঙ্গার মিষ্টি ঐতিহ্য',
+            subtitle: '১৬ই ডিসেম্বর — মহান বিজয় দিবস',
+            brand: 'Created by চুয়াডাঙ্গা প্রথম রাজধানী',
+            brandBadgeStyle: 'light-glass',
+            logoShape: 'frameless',
+            logoSize: 32,
+            fontFamily: 'font-galada',
+            fontSize: 36,
+            textAlign: 'left',
+            backdrop: 'warm-glow',
+            titleColor: '#fef3c7',
+            subColor: '#fde68a',
+            fog: 75,
+            dew: 85,
+            ratio: 'square'
+        };
+
+        function toBengaliNumber(n) {
+            const digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return n.toString().replace(/\d/g, d => digits[d]);
+        }
+
+        function notifyUser(msg) {
+            const el = document.getElementById('toastBanner');
+            el.innerText = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimeout);
+            window._toastTimeout = setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        // Paint Atmospheric Sky & Lighting on HTML5 Canvas
+        function renderAtmosphereCanvas(targetCanvas, moodKey) {
+            const w = targetCanvas.width;
+            const h = targetCanvas.height;
+            const ctx = targetCanvas.getContext('2d');
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. Rich Multi-Stop Sky Gradient
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+            if (moodKey === 'morning') {
+                // Crisp Winter Morning (শিশিরভেজা শীতের সকাল)
+                skyGrad.addColorStop(0, '#062629');
+                skyGrad.addColorStop(0.32, '#134e4a');
+                skyGrad.addColorStop(0.65, '#5eead4');
+                skyGrad.addColorStop(0.88, '#e2e8f0');
+                skyGrad.addColorStop(1, '#f8fafc');
+            } else if (moodKey === 'moonlit') {
+                // Moonlit Winter Night (জ্যোৎস্না ও খেজুর রস)
+                skyGrad.addColorStop(0, '#030712');
+                skyGrad.addColorStop(0.35, '#0f172a');
+                skyGrad.addColorStop(0.68, '#1e3a5f');
+                skyGrad.addColorStop(0.90, '#64748b');
+                skyGrad.addColorStop(1, '#94a3b8');
+            } else {
+                // Misty Golden Dawn (কুয়াশাচ্ছন্ন সোনালী ভোর)
+                skyGrad.addColorStop(0, '#072427');
+                skyGrad.addColorStop(0.28, '#134647');
+                skyGrad.addColorStop(0.58, '#855828');
+                skyGrad.addColorStop(0.84, '#f3d19e');
+                skyGrad.addColorStop(1, '#fef3c7');
+            }
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // 2. Celestial Sun or Full Winter Moon with Atmospheric Halo
+            const cx = w * 0.80;
+            const cy = h * 0.17;
+            const r = w * 0.088;
+
+            const outerHalo = ctx.createRadialGradient(cx, cy, r * 0.3, cx, cy, r * 3.2);
+            if (moodKey === 'moonlit') {
+                outerHalo.addColorStop(0, 'rgba(224, 242, 254, 0.45)');
+                outerHalo.addColorStop(0.5, 'rgba(148, 163, 184, 0.16)');
+                outerHalo.addColorStop(1, 'rgba(148, 163, 184, 0)');
+            } else if (moodKey === 'morning') {
+                outerHalo.addColorStop(0, 'rgba(239, 68, 68, 0.38)');
+                outerHalo.addColorStop(0.55, 'rgba(251, 191, 36, 0.18)');
+                outerHalo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            } else {
+                outerHalo.addColorStop(0, 'rgba(251, 191, 36, 0.55)');
+                outerHalo.addColorStop(0.5, 'rgba(239, 68, 68, 0.22)');
+                outerHalo.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            }
+            ctx.fillStyle = outerHalo;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * 3.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Core Disc
+            const discGrad = ctx.createLinearGradient(cx, cy - r, cx, cy + r);
+            if (moodKey === 'moonlit') {
+                discGrad.addColorStop(0, '#ffffff');
+                discGrad.addColorStop(1, '#cbd5e1');
+            } else if (moodKey === 'morning') {
+                discGrad.addColorStop(0, '#ef4444');
+                discGrad.addColorStop(1, '#f97316');
+            } else {
+                discGrad.addColorStop(0, '#fef08a');
+                discGrad.addColorStop(0.55, '#f59e0b');
+                discGrad.addColorStop(1, '#dc2626');
+            }
+            ctx.fillStyle = discGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 3. Soft Painterly Mist Clouds in Sky
+            ctx.save();
+            ctx.globalAlpha = moodKey === 'moonlit' ? 0.12 : 0.22;
+            const mistCloud = ctx.createRadialGradient(w * 0.35, h * 0.42, 10, w * 0.35, h * 0.42, w * 0.55);
+            mistCloud.addColorStop(0, '#ffffff');
+            mistCloud.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = mistCloud;
+            ctx.fillRect(0, 0, w, h);
+            ctx.restore();
+        }
+
+        function refreshPreviewAtmosphere() {
+            const canvas = document.getElementById('atmosphereCanvas');
+            const rect = document.getElementById('posterArtboard').getBoundingClientRect();
+            canvas.width = Math.max(600, Math.round(rect.width * 2));
+            canvas.height = Math.max(600, Math.round(rect.height * 2));
+            renderAtmosphereCanvas(canvas, state.mood);
+        }
+
+        // Switch Between Custom Photo and Built-in Artistic Illustration
+        function setBgSource(source) {
+            if (source === 'photo' && !state.customPhotoDataUrl) {
+                document.getElementById('bgPhotoInput').click();
+                return;
+            }
+            state.bgSource = source;
+
+            const btnIllus = document.getElementById('src-btn-illustration');
+            const btnPhoto = document.getElementById('src-btn-photo');
+            const customLayer = document.getElementById('customPhotoLayer');
+            const customControls = document.getElementById('customPhotoControls');
+            const illusSvg = document.getElementById('illustrationSvg');
+            const atmoCanvas = document.getElementById('atmosphereCanvas');
+            const moodGrid = document.getElementById('illustrationMoodGrid');
+            const illusToggles = document.getElementById('illustrationElementsToggles');
+
+            if (source === 'photo') {
+                btnPhoto.classList.add('bg-white', 'text-emerald-800', 'shadow-sm');
+                btnPhoto.classList.remove('text-slate-600');
+                btnIllus.classList.remove('bg-white', 'text-emerald-800', 'shadow-sm');
+                btnIllus.classList.add('text-slate-600');
+
+                customLayer.classList.remove('hidden');
+                customControls.classList.remove('hidden');
+                illusSvg.classList.add('hidden');
+                atmoCanvas.classList.add('hidden');
+                moodGrid.classList.add('hidden');
+                illusToggles.classList.add('hidden');
+            } else {
+                btnIllus.classList.add('bg-white', 'text-emerald-800', 'shadow-sm');
+                btnIllus.classList.remove('text-slate-600');
+                btnPhoto.classList.remove('bg-white', 'text-emerald-800', 'shadow-sm');
+                btnPhoto.classList.add('text-slate-600');
+
+                customLayer.classList.add('hidden');
+                customControls.classList.add('hidden');
+                illusSvg.classList.remove('hidden');
+                atmoCanvas.classList.remove('hidden');
+                moodGrid.classList.remove('hidden');
+                illusToggles.classList.remove('hidden');
+                refreshPreviewAtmosphere();
+            }
+        }
+
+        // Handle Custom Background Photo Upload
+        function onBgPhotoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                state.customPhotoDataUrl = evt.target.result;
+                const imgEl = document.getElementById('customBgImage');
+                imgEl.src = state.customPhotoDataUrl;
+                document.getElementById('bgUploadLabel').innerText = 'অন্য ছবি পরিবর্তন করুন';
+                document.getElementById('clearBgPhotoBtn').classList.remove('hidden');
+                setBgSource('photo');
+                updatePhotoAdjustments();
+                notifyUser('আপনার নিজের ছবি ব্যাকগ্রাউন্ড হিসেবে যুক্ত হয়েছে!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearBgPhoto() {
+            state.customPhotoDataUrl = '';
+            document.getElementById('customBgImage').src = '';
+            document.getElementById('bgPhotoInput').value = '';
+            document.getElementById('bgUploadLabel').innerText = 'নিজের খেজুর গাছ, রস বা গ্রামের ছবি দিন';
+            document.getElementById('clearBgPhotoBtn').classList.add('hidden');
+            setBgSource('illustration');
+            notifyUser('নিজস্ব ছবি সরিয়ে শিল্পীর দৃশ্যে ফিরে আসা হয়েছে');
+        }
+
+        function updatePhotoAdjustments() {
+            state.photoZoom = parseInt(document.getElementById('ctrl-photo-zoom').value, 10);
+            state.photoBrightness = parseInt(document.getElementById('ctrl-photo-bright').value, 10);
+            state.photoPanX = parseInt(document.getElementById('ctrl-photo-panx').value, 10);
+            state.photoPanY = parseInt(document.getElementById('ctrl-photo-pany').value, 10);
+            state.photoWarmth = parseInt(document.getElementById('ctrl-photo-warmth').value, 10);
+            state.photoVictoryTint = parseInt(document.getElementById('ctrl-photo-victory').value, 10);
+
+            document.getElementById('photoZoomVal').innerText = toBengaliNumber(state.photoZoom) + '%';
+            document.getElementById('photoBrightVal').innerText = toBengaliNumber(state.photoBrightness) + '%';
+            document.getElementById('photoPanXVal').innerText = toBengaliNumber(state.photoPanX) + '%';
+            document.getElementById('photoPanYVal').innerText = toBengaliNumber(state.photoPanY) + '%';
+            document.getElementById('photoWarmthVal').innerText = toBengaliNumber(state.photoWarmth) + '%';
+            document.getElementById('photoVictoryTintVal').innerText = toBengaliNumber(state.photoVictoryTint) + '%';
+
+            const imgEl = document.getElementById('customBgImage');
+            const scale = state.photoZoom / 100;
+            const bright = state.photoBrightness / 100;
+            const contrast = 1 + (state.photoWarmth / 250);
+            const sepia = state.photoWarmth / 140;
+
+            imgEl.style.transform = `translate(${state.photoPanX}%, ${state.photoPanY}%) scale(${scale})`;
+            imgEl.style.filter = `brightness(${bright}) contrast(${contrast}) sepia(${sepia})`;
+
+            document.getElementById('customVictoryTintOverlay').style.opacity = (state.photoVictoryTint / 100).toFixed(2);
+        }
+
+        function togglePhotoOverlays() {
+            const showMist = document.getElementById('chk-photo-mist').checked;
+            const showVig = document.getElementById('chk-photo-vignette').checked;
+            document.getElementById('customMistOverlay').style.display = showMist ? 'block' : 'none';
+            document.getElementById('customVignetteOverlay').style.display = showVig ? 'block' : 'none';
+        }
+
+        // Mood Switcher
+        function applyMood(moodKey) {
+            state.mood = moodKey;
+            document.querySelectorAll('.mood-card').forEach(card => {
+                card.classList.remove('ring-2', 'ring-emerald-600', 'bg-emerald-50/40');
+            });
+            document.getElementById('mood-btn-' + moodKey).classList.add('ring-2', 'ring-emerald-600', 'bg-emerald-50/40');
+            refreshPreviewAtmosphere();
+        }
+
+        // Text & Typography Controls
+        function updateText(targetId, value) {
+            const el = document.getElementById(targetId);
+            if (el) el.innerText = value;
+            if (targetId === 'poster-title') state.title = value;
+            if (targetId === 'poster-subtitle') state.subtitle = value;
+            if (targetId === 'poster-brand-label') state.brand = value;
+        }
+
+        function syncControl(inputId, value) {
+            const input = document.getElementById(inputId);
+            if (input) input.value = value;
+        }
+
+        function updateFontFamily(fontClass) {
+            state.fontFamily = fontClass;
+            const titleEl = document.getElementById('poster-title');
+            titleEl.classList.remove('font-galada', 'font-atma', 'font-serif-bn', 'font-hind', 'font-tiro');
+            titleEl.classList.add(fontClass);
+        }
+
+        function updateFontSize(px) {
+            state.fontSize = parseInt(px, 10);
+            document.getElementById('fontSizeVal').innerText = toBengaliNumber(px) + 'px';
+            document.getElementById('poster-title').style.fontSize = px + 'px';
+        }
+
+        function setTextAlign(align) {
+            state.textAlign = align;
+            const box = document.getElementById('draggable-typography-box');
+            box.classList.remove('items-start', 'text-left', 'items-center', 'text-center', 'items-end', 'text-right');
+
+            if (align === 'center') {
+                box.classList.add('items-center', 'text-center');
+            } else if (align === 'right') {
+                box.classList.add('items-end', 'text-right');
+            } else {
+                box.classList.add('items-start', 'text-left');
+            }
+
+            document.querySelectorAll('.align-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById('align-' + align);
+            activeBtn.classList.add('bg-emerald-600', 'text-white');
+            activeBtn.classList.remove('text-slate-600');
+        }
+
+        function updateTextBackdrop(styleKey) {
+            state.backdrop = styleKey;
+            const box = document.getElementById('draggable-typography-box');
+            box.style.backdropFilter = 'none';
+            box.style.border = 'none';
+            box.style.boxShadow = 'none';
+
+            if (styleKey === 'frosted-glass') {
+                box.style.background = 'rgba(7, 29, 32, 0.56)';
+                box.style.backdropFilter = 'blur(8px)';
+                box.style.border = '1px solid rgba(253, 230, 138, 0.25)';
+                box.style.boxShadow = '0 12px 30px rgba(0, 0, 0, 0.35)';
+            } else if (styleKey === 'gradient-scrim') {
+                box.style.background = 'linear-gradient(135deg, rgba(2, 6, 23, 0.78) 0%, rgba(6, 78, 59, 0.45) 100%)';
+            } else if (styleKey === 'clean-shadow') {
+                box.style.background = 'transparent';
+            } else {
+                box.style.background = 'radial-gradient(ellipse at top left, rgba(6, 28, 30, 0.62) 0%, rgba(6, 28, 30, 0.25) 65%, transparent 100%)';
+            }
+        }
+
+        function setTextColor(titleHex, subHex, btnEl) {
+            state.titleColor = titleHex;
+            state.subColor = subHex;
+            document.getElementById('poster-title').style.color = titleHex;
+            document.getElementById('poster-subtitle').style.color = subHex;
+
+            document.querySelectorAll('.color-swatch').forEach(sw => {
+                sw.classList.remove('ring-2', 'ring-offset-1', 'ring-emerald-600');
+            });
+            if (btnEl) {
+                btnEl.classList.add('ring-2', 'ring-offset-1', 'ring-emerald-600');
+            }
+        }
+
+        // Visual Elements Controls
+        function updateFogLevel(val) {
+            state.fog = parseInt(val, 10);
+            document.getElementById('fogVal').innerText = toBengaliNumber(val) + '%';
+            const op = val / 100;
+            document.getElementById('mist-layer-upper').setAttribute('opacity', Math.min(1, op + 0.05).toFixed(2));
+            document.getElementById('mist-layer-lower').setAttribute('opacity', op.toFixed(2));
+            document.getElementById('customMistOverlay').style.opacity = op.toFixed(2);
+        }
+
+        function updateDewLevel(val) {
+            state.dew = parseInt(val, 10);
+            document.getElementById('dewVal').innerText = toBengaliNumber(val) + '%';
+            const op = val / 100;
+            document.getElementById('layer-dew-sparkles').setAttribute('opacity', op.toFixed(2));
+            document.getElementById('layer-sap-drops').setAttribute('opacity', Math.max(0.25, op).toFixed(2));
+        }
+
+        function toggleElement(elId, isVisible) {
+            const el = document.getElementById(elId);
+            if (el) el.style.display = isVisible ? '' : 'none';
+        }
+
+        // Brand Logo Upload, Shape, Badge & Resize
+        function onLogoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const img = document.getElementById('poster-brand-logo');
+                img.src = evt.target.result;
+                img.classList.remove('hidden');
+                document.getElementById('clearLogoBtn').classList.remove('hidden');
+                document.getElementById('logoCustomizationBox').classList.remove('hidden');
+                document.getElementById('chk-brand').checked = true;
+                toggleElement('draggable-brand-pill', true);
+                updateLogoShape(state.logoShape);
+                notifyUser('আপনার ব্র্যান্ড লোগো যুক্ত করা হয়েছে');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearLogo() {
+            const img = document.getElementById('poster-brand-logo');
+            img.src = '';
+            img.classList.add('hidden');
+            document.getElementById('logoFileInput').value = '';
+            document.getElementById('clearLogoBtn').classList.add('hidden');
+            document.getElementById('logoCustomizationBox').classList.add('hidden');
+        }
+
+        function resizeLogo(px) {
+            state.logoSize = parseInt(px, 10);
+            document.getElementById('logoPxVal').innerText = toBengaliNumber(px) + 'px';
+            const img = document.getElementById('poster-brand-logo');
+            img.style.height = px + 'px';
+            img.style.width = state.logoShape === 'frameless' ? 'auto' : px + 'px';
+        }
+
+        function updateLogoShape(shape) {
+            state.logoShape = shape;
+            const img = document.getElementById('poster-brand-logo');
+            img.classList.remove('rounded-full', 'rounded-xl', 'rounded-none', 'border', 'border-amber-300/80', 'object-cover', 'object-contain');
+
+            if (shape === 'circle') {
+                img.classList.add('rounded-full', 'object-cover', 'border', 'border-amber-300/80');
+                img.style.width = state.logoSize + 'px';
+            } else if (shape === 'rounded') {
+                img.classList.add('rounded-xl', 'object-cover', 'border', 'border-amber-300/80');
+                img.style.width = state.logoSize + 'px';
+            } else if (shape === 'square') {
+                img.classList.add('rounded-none', 'object-cover', 'border', 'border-amber-300/80');
+                img.style.width = state.logoSize + 'px';
+            } else {
+                // Frameless transparent PNG/SVG logo
+                img.classList.add('object-contain');
+                img.style.width = 'auto';
+            }
+            img.style.height = state.logoSize + 'px';
+        }
+
+        function updateBrandBadgeStyle(styleKey) {
+            state.brandBadgeStyle = styleKey;
+            const inner = document.getElementById('brandBadgeInner');
+            const label = document.getElementById('poster-brand-label');
+
+            inner.className = 'inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all';
+            if (styleKey === 'light-glass') {
+                inner.classList.add('bg-white/85', 'backdrop-blur-md', 'border', 'border-white', 'shadow-xl');
+                label.style.color = '#0f172a';
+            } else if (styleKey === 'clean-transparent') {
+                inner.classList.add('bg-transparent');
+                label.style.color = '#fef3c7';
+            } else {
+                inner.classList.add('bg-slate-950/75', 'backdrop-blur-md', 'border', 'border-amber-200/25', 'shadow-xl');
+                label.style.color = '#fef3c7';
+            }
+        }
+
+        function setTextColor(titleHex, subHex) {
+            state.titleColor = titleHex;
+            state.subColor = subHex;
+            document.getElementById('poster-title').style.color = titleHex;
+            document.getElementById('poster-subtitle').style.color = subHex;
+
+            document.querySelectorAll('.color-swatch').forEach(sw => {
+                sw.classList.remove('ring-2', 'ring-offset-2', 'ring-emerald-600');
+            });
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('ring-2', 'ring-offset-2', 'ring-emerald-600');
+            }
+        }
+
+        // Visual Elements Controls
+        function updateFogLevel(val) {
+            state.fog = parseInt(val, 10);
+            document.getElementById('fogVal').innerText = toBengaliNumber(val) + '%';
+            const op = val / 100;
+            document.getElementById('mist-layer-upper').setAttribute('opacity', Math.min(1, op + 0.05).toFixed(2));
+            document.getElementById('mist-layer-lower').setAttribute('opacity', op.toFixed(2));
+        }
+
+        function updateDewLevel(val) {
+            state.dew = parseInt(val, 10);
+            document.getElementById('dewVal').innerText = toBengaliNumber(val) + '%';
+            const op = val / 100;
+            document.getElementById('layer-dew-sparkles').setAttribute('opacity', op.toFixed(2));
+            document.getElementById('layer-sap-drops').setAttribute('opacity', Math.max(0.25, op).toFixed(2));
+        }
+
+        function toggleElement(elId, isVisible) {
+            const el = document.getElementById(elId);
+            if (el) el.style.display = isVisible ? '' : 'none';
+        }
+
+        // Logo Upload & Resize
+        function onLogoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const img = document.getElementById('poster-brand-logo');
+                img.src = evt.target.result;
+                img.classList.remove('hidden');
+                document.getElementById('clearLogoBtn').classList.remove('hidden');
+                document.getElementById('logoSizeRow').classList.remove('hidden');
+                document.getElementById('chk-brand').checked = true;
+                toggleElement('draggable-brand-pill', true);
+                notifyUser('লোগো যুক্ত করা হয়েছে');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearLogo() {
+            const img = document.getElementById('poster-brand-logo');
+            img.src = '';
+            img.classList.add('hidden');
+            document.getElementById('logoFileInput').value = '';
+            document.getElementById('clearLogoBtn').classList.add('hidden');
+            document.getElementById('logoSizeRow').classList.add('hidden');
+        }
+
+        function resizeLogo(px) {
+            document.getElementById('logoPxVal').innerText = toBengaliNumber(px) + 'px';
+            const img = document.getElementById('poster-brand-logo');
+            img.style.width = px + 'px';
+            img.style.height = px + 'px';
+        }
+
+        // Aspect Ratio Switcher
+        function setAspectRatio(ratioKey) {
+            state.ratio = ratioKey;
+            const board = document.getElementById('posterArtboard');
+            board.classList.remove('ratio-square', 'ratio-portrait');
+            board.classList.add('ratio-' + ratioKey);
+
+            document.querySelectorAll('.ratio-pill').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-emerald-600', 'bg-emerald-50');
+            });
+            document.getElementById('btn-ratio-' + ratioKey).classList.add('ring-2', 'ring-emerald-600', 'bg-emerald-50');
+            setTimeout(refreshPreviewAtmosphere, 50);
+        }
+
+        // Smooth Pointer Dragging for Typography & Brand Badge
+        function enableDrag(el) {
+            if (!el) return;
+            let dragging = false;
+            let startX = 0, startY = 0;
+            let offsetX = 0, offsetY = 0;
+
+            el.addEventListener('pointerdown', (e) => {
+                if (e.target.isContentEditable && document.activeElement === e.target) return;
+                dragging = true;
+                startX = e.clientX - offsetX;
+                startY = e.clientY - offsetY;
+                el.setPointerCapture(e.pointerId);
+            });
+
+            el.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                offsetX = Math.max(-160, Math.min(240, e.clientX - startX));
+                offsetY = Math.max(-240, Math.min(280, e.clientY - startY));
+                el.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+            });
+
+            el.addEventListener('pointerup', (e) => {
+                dragging = false;
+                try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+            });
+        }
+
+        // Reset All Settings
+        function resetAll() {
+            updateText('poster-title', 'বিজয়ের ভোরে চুয়াডাঙ্গার মিষ্টি ঐতিহ্য');
+            syncControl('ctrl-title', 'বিজয়ের ভোরে চুয়াডাঙ্গার মিষ্টি ঐতিহ্য');
+            updateText('poster-subtitle', '১৬ই ডিসেম্বর — মহান বিজয় দিবস');
+            syncControl('ctrl-subtitle', '১৬ই ডিসেম্বর — মহান বিজয় দিবস');
+            updateText('poster-brand-label', 'Created by চুয়াডাঙ্গা প্রথম রাজধানী');
+            syncControl('ctrl-brand', 'Created by চুয়াডাঙ্গা প্রথম রাজধানী');
+
+            ['draggable-typography-box', 'draggable-brand-pill'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.transform = 'translate(0px, 0px)';
+            });
+
+            clearBgPhoto();
+            applyMood('golden');
+            document.getElementById('ctrl-font').value = 'font-galada';
+            updateFontFamily('font-galada');
+            document.getElementById('ctrl-fontsize').value = 36;
+            updateFontSize(36);
+            setTextAlign('left');
+            document.getElementById('ctrl-backdrop').value = 'warm-glow';
+            updateTextBackdrop('warm-glow');
+            setTextColor('#fef3c7', '#fde68a', document.querySelector('.color-swatch'));
+
+            document.getElementById('ctrl-fog').value = 75;
+            updateFogLevel(75);
+            document.getElementById('ctrl-dew').value = 85;
+            updateDewLevel(85);
+
+            ['chk-memorial', 'chk-gachi', 'chk-gur', 'chk-frame', 'chk-brand'].forEach(id => {
+                document.getElementById(id).checked = true;
+            });
+            toggleElement('layer-memorial', true);
+            toggleElement('layer-gachi', true);
+            toggleElement('layer-foreground-stilllife', true);
+            toggleElement('poster-traditional-border', true);
+            toggleElement('draggable-brand-pill', true);
+
+            const defaultLogo = document.getElementById('poster-brand-logo');
+            defaultLogo.src = 'cd-logo.png';
+            defaultLogo.classList.remove('hidden');
+            document.getElementById('logoFileInput').value = '';
+            document.getElementById('clearLogoBtn').classList.remove('hidden');
+            document.getElementById('logoCustomizationBox').classList.remove('hidden');
+            document.getElementById('ctrl-logosize').value = 32;
+            document.getElementById('ctrl-logoshape').value = 'frameless';
+            state.logoSize = 32;
+            updateLogoShape('frameless');
+            resizeLogo(32);
+            document.getElementById('ctrl-brand-style').value = 'light-glass';
+            updateBrandBadgeStyle('light-glass');
+            setAspectRatio('square');
+            notifyUser('সবকিছু ডিফল্ট সেটিংসে রিসেট করা হয়েছে');
+        }
+
+        // High-Resolution 1080px Composite PNG Export
+        async function exportPosterPNG() {
+            const btn = document.getElementById('exportBtn');
+            const origText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>প্রস্তুত হচ্ছে...</span>';
+
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+
+                const board = document.getElementById('posterArtboard');
+                const rect = board.getBoundingClientRect();
+
+                const outW = 1080;
+                const outH = state.ratio === 'portrait' ? 1350 : 1080;
+                const scaleX = outW / rect.width;
+                const scaleY = outH / rect.height;
+
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = outW;
+                outCanvas.height = outH;
+                const ctx = outCanvas.getContext('2d');
+
+                // 1. Render Background (Custom Uploaded Photo OR Painted Atmosphere + Vector Artwork)
+                if (state.bgSource === 'photo' && state.customPhotoDataUrl) {
+                    const bgImg = document.getElementById('customBgImage');
+                    ctx.save();
+                    const bright = state.photoBrightness / 100;
+                    const contrast = 1 + (state.photoWarmth / 250);
+                    const sepia = state.photoWarmth / 140;
+                    ctx.filter = `brightness(${bright}) contrast(${contrast}) sepia(${sepia})`;
+
+                    // Cover fit calculation matching object-cover + zoom/pan
+                    const imgRatio = bgImg.naturalWidth / bgImg.naturalHeight;
+                    const canvasRatio = outW / outH;
+                    let drawW = outW, drawH = outH;
+                    if (imgRatio > canvasRatio) {
+                        drawH = outH;
+                        drawW = outH * imgRatio;
+                    } else {
+                        drawW = outW;
+                        drawH = outW / imgRatio;
+                    }
+
+                    const zoomScale = state.photoZoom / 100;
+                    const panOffsetX = (state.photoPanX / 100) * outW;
+                    const panOffsetY = (state.photoPanY / 100) * outH;
+
+                    ctx.translate(outW / 2 + panOffsetX, outH / 2 + panOffsetY);
+                    ctx.scale(zoomScale, zoomScale);
+                    ctx.drawImage(bgImg, -drawW / 2, -drawH / 2, drawW, drawH);
+                    ctx.restore();
+
+                    // Victory Day Red-Green Overlay
+                    if (state.photoVictoryTint > 0) {
+                        ctx.save();
+                        ctx.globalAlpha = state.photoVictoryTint / 100;
+                        const sunRed = ctx.createRadialGradient(outW * 0.82, outH * 0.18, 10, outW * 0.82, outH * 0.18, outW * 0.55);
+                        sunRed.addColorStop(0, 'rgba(220, 38, 38, 0.45)');
+                        sunRed.addColorStop(1, 'rgba(220, 38, 38, 0)');
+                        ctx.fillStyle = sunRed;
+                        ctx.fillRect(0, 0, outW, outH);
+
+                        const greenWash = ctx.createLinearGradient(0, 0, 0, outH);
+                        greenWash.addColorStop(0, 'rgba(6, 78, 59, 0.42)');
+                        greenWash.addColorStop(0.5, 'rgba(15, 23, 42, 0.15)');
+                        greenWash.addColorStop(1, 'rgba(6, 78, 59, 0.58)');
+                        ctx.fillStyle = greenWash;
+                        ctx.fillRect(0, 0, outW, outH);
+                        ctx.restore();
+                    }
+
+                    // Winter Mist Overlay
+                    if (document.getElementById('chk-photo-mist').checked && state.fog > 0) {
+                        ctx.save();
+                        ctx.globalAlpha = state.fog / 100;
+                        const mistGrad = ctx.createLinearGradient(0, 0, 0, outH);
+                        mistGrad.addColorStop(0, 'rgba(241, 245, 249, 0.24)');
+                        mistGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.04)');
+                        mistGrad.addColorStop(1, 'rgba(241, 245, 249, 0.56)');
+                        ctx.fillStyle = mistGrad;
+                        ctx.fillRect(0, 0, outW, outH);
+                        ctx.restore();
+                    }
+
+                    // Cinematic Vignette
+                    if (document.getElementById('chk-photo-vignette').checked) {
+                        ctx.save();
+                        const vig = ctx.createRadialGradient(outW / 2, outH / 2, outW * 0.28, outW / 2, outH / 2, outW * 0.78);
+                        vig.addColorStop(0, 'rgba(0,0,0,0)');
+                        vig.addColorStop(1, 'rgba(2,6,23,0.52)');
+                        ctx.fillStyle = vig;
+                        ctx.fillRect(0, 0, outW, outH);
+                        ctx.restore();
+                    }
+                } else {
+                    // Built-in Atmospheric Sky & Crisp Vector Artwork Layer
+                    renderAtmosphereCanvas(outCanvas, state.mood);
+
+                    const svgEl = document.getElementById('illustrationSvg');
+                    const clonedSvg = svgEl.cloneNode(true);
+                    clonedSvg.setAttribute('width', outW);
+                    clonedSvg.setAttribute('height', outH);
+
+                    clonedSvg.querySelectorAll('.animate-mist-a, .animate-mist-b, .animate-sap-drop, .animate-vapor').forEach(node => {
+                        node.style.animation = 'none';
+                        node.style.transform = 'none';
+                    });
+
+                    const svgString = new XMLSerializer().serializeToString(clonedSvg);
+                    const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+                    const svgUrl = URL.createObjectURL(svgBlob);
+
+                    await new Promise((resolve, reject) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            ctx.drawImage(img, 0, 0, outW, outH);
+                            URL.revokeObjectURL(svgUrl);
+                            resolve();
+                        };
+                        img.onerror = reject;
+                        img.src = svgUrl;
+                    });
+                }
+
+                // 2. Render Optional Traditional Corner Frame
+                if (document.getElementById('chk-frame').checked) {
+                    const pad = 22 * scaleX;
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(253, 230, 138, 0.32)';
+                    ctx.lineWidth = 2;
+                    drawRoundRect(ctx, pad, pad, outW - pad * 2, outH - pad * 2, 20 * scaleX);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // 3. Render Harmonious Typography Block
+                const typoBox = document.getElementById('draggable-typography-box');
+                const tRect = typoBox.getBoundingClientRect();
+                const bx = (tRect.left - rect.left) * scaleX;
+                const by = (tRect.top - rect.top) * scaleY;
+                const bw = tRect.width * scaleX;
+                const bh = tRect.height * scaleY;
+
+                ctx.save();
+                if (state.backdrop === 'frosted-glass') {
+                    ctx.fillStyle = 'rgba(7, 29, 32, 0.64)';
+                    drawRoundRect(ctx, bx, by, bw, bh, 24 * scaleX);
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(253, 230, 138, 0.28)';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                } else if (state.backdrop === 'gradient-scrim') {
+                    const scrim = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+                    scrim.addColorStop(0, 'rgba(2, 6, 23, 0.80)');
+                    scrim.addColorStop(1, 'rgba(6, 78, 59, 0.48)');
+                    ctx.fillStyle = scrim;
+                    drawRoundRect(ctx, bx, by, bw, bh, 24 * scaleX);
+                    ctx.fill();
+                } else if (state.backdrop === 'warm-glow') {
+                    const glowGrad = ctx.createRadialGradient(bx + bw * 0.3, by + bh * 0.3, 10, bx + bw * 0.4, by + bh * 0.4, bw * 0.9);
+                    glowGrad.addColorStop(0, 'rgba(6, 28, 30, 0.62)');
+                    glowGrad.addColorStop(0.65, 'rgba(6, 28, 30, 0.25)');
+                    glowGrad.addColorStop(1, 'rgba(6, 28, 30, 0)');
+                    ctx.fillStyle = glowGrad;
+                    drawRoundRect(ctx, bx, by, bw, bh, 24 * scaleX);
+                    ctx.fill();
+                }
+
+                // Pill Badge
+                const pillEl = document.getElementById('poster-pill');
+                const pRect = pillEl.getBoundingClientRect();
+                const px = (pRect.left - rect.left) * scaleX;
+                const py = (pRect.top - rect.top) * scaleY;
+                const pw = pRect.width * scaleX;
+                const ph = pRect.height * scaleY;
+
+                const pillGrad = ctx.createLinearGradient(px, py, px + pw, py);
+                pillGrad.addColorStop(0, 'rgba(185, 28, 28, 0.92)');
+                pillGrad.addColorStop(1, 'rgba(6, 95, 70, 0.92)');
+                ctx.fillStyle = pillGrad;
+                drawRoundRect(ctx, px, py, pw, ph, ph / 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fcd34d';
+                ctx.beginPath();
+                ctx.arc(px + 18 * scaleX, py + ph / 2, 4.5 * scaleX, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fffbeb';
+                ctx.font = `600 ${Math.round(13 * scaleX)}px "Hind Siliguri", sans-serif`;
+                ctx.textBaseline = 'middle';
+                ctx.textAlign = 'left';
+                ctx.fillText('১৬ই ডিসেম্বর • চুয়াডাঙ্গা', px + 30 * scaleX, py + ph / 2);
+
+                // Title Text
+                const titleEl = document.getElementById('poster-title');
+                const titleRect = titleEl.getBoundingClientRect();
+                const titleFontFamily = window.getComputedStyle(titleEl).fontFamily;
+                const scaledFontSize = Math.round(state.fontSize * scaleX);
+
+                ctx.font = `700 ${scaledFontSize}px ${titleFontFamily}`;
+                ctx.fillStyle = state.titleColor;
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.78)';
+                ctx.shadowBlur = 18;
+                ctx.shadowOffsetY = 5;
+                ctx.textBaseline = 'top';
+
+                let anchorX = (titleRect.left - rect.left) * scaleX;
+                if (state.textAlign === 'center') {
+                    ctx.textAlign = 'center';
+                    anchorX = (titleRect.left - rect.left + titleRect.width / 2) * scaleX;
+                } else if (state.textAlign === 'right') {
+                    ctx.textAlign = 'right';
+                    anchorX = (titleRect.right - rect.left) * scaleX;
+                } else {
+                    ctx.textAlign = 'left';
+                }
+
+                const titleLines = wrapTextLines(ctx, titleEl.innerText.trim(), bw - 32 * scaleX);
+                let curY = (titleRect.top - rect.top) * scaleY;
+                titleLines.forEach(line => {
+                    ctx.fillText(line, anchorX, curY);
+                    curY += scaledFontSize * 1.26;
+                });
+
+                // Subtitle Text
+                const subEl = document.getElementById('poster-subtitle');
+                const subRect = subEl.getBoundingClientRect();
+                const subSize = Math.round(parseFloat(window.getComputedStyle(subEl).fontSize) * scaleX);
+                ctx.font = `700 ${subSize}px "Noto Serif Bengali", serif`;
+                ctx.fillStyle = state.subColor;
+                ctx.fillText(subEl.innerText.trim(), anchorX, (subRect.top - rect.top) * scaleY);
+                ctx.restore();
+
+                // 4. Render Brand Badge & Custom Logo
+                const brandWrap = document.getElementById('draggable-brand-pill');
+                if (brandWrap && brandWrap.style.display !== 'none') {
+                    const pillInner = document.getElementById('brandBadgeInner');
+                    const bRect = pillInner.getBoundingClientRect();
+                    const brX = (bRect.left - rect.left) * scaleX;
+                    const brY = (bRect.top - rect.top) * scaleY;
+                    const brW = bRect.width * scaleX;
+                    const brH = bRect.height * scaleY;
+
+                    ctx.save();
+                    if (state.brandBadgeStyle === 'light-glass') {
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+                        drawRoundRect(ctx, brX, brY, brW, brH, brH / 2);
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 1)';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    } else if (state.brandBadgeStyle === 'dark-glass') {
+                        ctx.fillStyle = 'rgba(2, 6, 23, 0.8)';
+                        drawRoundRect(ctx, brX, brY, brW, brH, brH / 2);
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(253, 230, 138, 0.3)';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+
+                    let textX = brX + 20 * scaleX;
+                    const logoImg = document.getElementById('poster-brand-logo');
+                    if (logoImg && !logoImg.classList.contains('hidden') && logoImg.src) {
+                        const lRect = logoImg.getBoundingClientRect();
+                        const lx = (lRect.left - rect.left) * scaleX;
+                        const ly = (lRect.top - rect.top) * scaleY;
+                        const lw = lRect.width * scaleX;
+                        const lh = lRect.height * scaleY;
+
+                        ctx.save();
+                        if (state.logoShape === 'circle') {
+                            ctx.beginPath();
+                            ctx.arc(lx + lw / 2, ly + lh / 2, lw / 2, 0, Math.PI * 2);
+                            ctx.clip();
+                        } else if (state.logoShape === 'rounded') {
+                            drawRoundRect(ctx, lx, ly, lw, lh, 16 * scaleX);
+                            ctx.clip();
+                        }
+                        ctx.drawImage(logoImg, lx, ly, lw, lh);
+                        ctx.restore();
+
+                        if (state.logoShape !== 'frameless') {
+                            ctx.save();
+                            ctx.strokeStyle = 'rgba(253, 230, 138, 0.8)';
+                            ctx.lineWidth = 2;
+                            if (state.logoShape === 'circle') {
+                                ctx.beginPath();
+                                ctx.arc(lx + lw / 2, ly + lh / 2, lw / 2, 0, Math.PI * 2);
+                                ctx.stroke();
+                            } else if (state.logoShape === 'rounded') {
+                                drawRoundRect(ctx, lx, ly, lw, lh, 16 * scaleX);
+                                ctx.stroke();
+                            } else {
+                                ctx.strokeRect(lx, ly, lw, lh);
+                            }
+                            ctx.restore();
+                        }
+
+                        textX = lx + lw + 14 * scaleX;
+                    }
+
+                    const labelEl = document.getElementById('poster-brand-label');
+                    const labelSize = Math.round(parseFloat(window.getComputedStyle(labelEl).fontSize) * scaleX);
+                    ctx.font = `600 ${labelSize}px "Hind Siliguri", sans-serif`;
+                    ctx.fillStyle = state.brandBadgeStyle === 'light-glass' ? '#0f172a' : '#fef3c7';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    if (state.brandBadgeStyle === 'clean-transparent') {
+                        ctx.shadowColor = 'rgba(0,0,0,0.85)';
+                        ctx.shadowBlur = 10;
+                    }
+                    ctx.fillText(labelEl.innerText.trim(), textX, brY + brH / 2);
+                    ctx.restore();
+                }
+
+                // Trigger Download
+                const dataUrl = outCanvas.toDataURL('image/png', 1.0);
+                const link = document.createElement('a');
+                link.download = `chuadanga-victory-day-poster-${Date.now()}.png`;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                notifyUser('হাই-রেজোলিউশন (1080px) PNG পোস্টার ডাউনলোড হয়েছে!');
+            } catch (err) {
+                console.error(err);
+                notifyUser('ডাউনলোডে ত্রুটি হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origText;
+            }
+        }
+
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function wrapTextLines(ctx, text, maxWidth) {
+            if (!text) return [];
+            const words = text.split(/\s+/);
+            const lines = [];
+            let line = words[0];
+            for (let i = 1; i < words.length; i++) {
+                const candidate = line + ' ' + words[i];
+                if (ctx.measureText(candidate).width <= maxWidth) {
+                    line = candidate;
+                } else {
+                    lines.push(line);
+                    line = words[i];
+                }
+            }
+            lines.push(line);
+            return lines;
+        }
+
+        // Initialize on Load
+        window.addEventListener('load', () => {
+            refreshPreviewAtmosphere();
+            enableDrag(document.getElementById('draggable-typography-box'));
+            enableDrag(document.getElementById('draggable-brand-pill'));
+        });
+
+        window.addEventListener('resize', () => {
+            refreshPreviewAtmosphere();
+        });
+    </script>
+</body>
+</html>
