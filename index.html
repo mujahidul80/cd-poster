@@ -217,6 +217,8 @@
       }
     }
 
+    #poster-canvas .absolute { position: absolute; }
+    #poster-canvas .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
     #poster-canvas {
       width: 600px;
       height: 600px;
@@ -3387,13 +3389,28 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,sele
 document.getElementById('poster-canvas').addEventListener('pointerdown',e=>{if(!e.target.closest('[data-ind],.studio-selection')){activeIndependent=null;renderLayerManager();drawSelection();}});
 
     // Initialize Application
-    window.addEventListener('resize', scaleCanvasToFit);
+    window.addEventListener('resize', () => {
+      scaleCanvasToFit();
+      renderPoster();
+    });
     window.addEventListener('DOMContentLoaded', () => {
       buildTemplateGallery();
       syncControlsWithState();
-      renderPoster();
       scaleCanvasToFit();
+      renderPoster();
       window.lucide?.createIcons();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          scaleCanvasToFit();
+          renderPoster();
+        });
+      }
+    });
+    window.addEventListener('load', () => {
+      requestAnimationFrame(() => {
+        scaleCanvasToFit();
+        renderPoster();
+      });
     });
   </script>
 <script>
