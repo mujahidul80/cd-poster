@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --font-galada: 'Galada', cursive;
+  --font-atma: 'Atma', cursive;
+  --font-hind: 'Hind Siliguri', sans-serif;
+  --font-serif: 'Noto Serif Bengali', serif;
+  --font-tiro: 'Tiro Bangla', serif;
+}
+
+body {
+  font-family: 'Hind Siliguri', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.font-siliguri { font-family: 'Hind Siliguri', sans-serif; }
+.font-galada { font-family: 'Galada', cursive; }
+.font-atma { font-family: 'Atma', cursive; }
+.font-serifbn, .font-serif-bn { font-family: 'Noto Serif Bengali', serif; }
+.font-mina { font-family: 'Mina', sans-serif; }
+.font-tiro { font-family: 'Tiro Bangla', serif; }
+.font-hind { font-family: 'Hind Siliguri', sans-serif; }
+.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
