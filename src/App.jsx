@@ -32,7 +32,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={`min-h-screen flex flex-col ${activeStudio === 'pro' ? 'md:h-dvh md:overflow-hidden' : ''}`}>
       <Header
         activeStudio={activeStudio}
         onSwitchStudio={setActiveStudio}
