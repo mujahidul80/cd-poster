@@ -85,16 +85,23 @@
         .draggable-node:active {
             cursor: grabbing;
         }
+        [contenteditable="true"] {
+            cursor: text;
+            transition: outline 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+        }
         [contenteditable="true"]:hover {
-            outline: 1px dashed rgba(255, 255, 255, 0.55);
+            outline: 1.5px dashed rgba(255, 255, 255, 0.65);
             outline-offset: 4px;
             border-radius: 8px;
         }
         [contenteditable="true"]:focus {
-            outline: 2px dashed rgba(253, 224, 71, 0.9);
-            outline-offset: 4px;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.25);
+            outline: 2px solid #34d399;
+            outline-offset: 6px;
+            border-radius: 10px;
+            background: rgba(6, 78, 59, 0.55);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28);
+            user-select: text;
+            -webkit-user-select: text;
         }
 
         input[type="range"] {
@@ -130,16 +137,16 @@
             </div>
 
             <!-- Studio Switcher Menu -->
-            <nav aria-label="পোস্টার স্টুডিও মেনু" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-emerald-800 shadow-sm border border-emerald-200/70 transition">
+            <nav aria-label="পোস্টার স্টুডিও মেনু" class="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <a href="index.html" class="flex-1 sm:flex-none text-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-emerald-800 shadow-sm border border-emerald-200/70 transition">
                     শীত ও রস-গুড় পোস্টার
                 </a>
-                <a href="studio-pro.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition">
+                <a href="studio-pro.html" class="flex-1 sm:flex-none text-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition">
                     বিজয় স্টুডিও Pro
                 </a>
             </nav>
 
-            <div class="flex items-center gap-2.5">
+            <div class="order-2 sm:order-3 flex items-center gap-2">
                 <button onclick="resetAll()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
                     রিসেট করুন
                 </button>
@@ -1332,31 +1339,60 @@
             setTimeout(refreshPreviewAtmosphere, 50);
         }
 
-        // Smooth Pointer Dragging for Typography & Brand Badge
+        // Smooth Pointer Dragging + Click-to-Edit for Typography & Brand Badge
         function enableDrag(el) {
             if (!el) return;
-            let dragging = false;
+            let tracking = false;
+            let moved = false;
+            let startClientX = 0, startClientY = 0;
             let startX = 0, startY = 0;
             let offsetX = 0, offsetY = 0;
 
+            el._resetDrag = () => {
+                offsetX = 0;
+                offsetY = 0;
+                el.style.transform = 'translate(0px, 0px)';
+            };
+
             el.addEventListener('pointerdown', (e) => {
-                if (e.target.isContentEditable && document.activeElement === e.target) return;
-                dragging = true;
+                const editable = e.target.closest('[contenteditable="true"]');
+                if (editable && document.activeElement === editable) return;
+                tracking = true;
+                moved = false;
+                startClientX = e.clientX;
+                startClientY = e.clientY;
                 startX = e.clientX - offsetX;
                 startY = e.clientY - offsetY;
-                el.setPointerCapture(e.pointerId);
             });
 
             el.addEventListener('pointermove', (e) => {
-                if (!dragging) return;
+                if (!tracking) return;
+                const dist = Math.hypot(e.clientX - startClientX, e.clientY - startClientY);
+                if (!moved && dist > 5) {
+                    moved = true;
+                    try { el.setPointerCapture(e.pointerId); } catch (_) {}
+                }
+                if (!moved) return;
                 offsetX = Math.max(-160, Math.min(240, e.clientX - startX));
                 offsetY = Math.max(-240, Math.min(280, e.clientY - startY));
                 el.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
             });
 
             el.addEventListener('pointerup', (e) => {
-                dragging = false;
+                if (!tracking) return;
+                tracking = false;
                 try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+                if (!moved) {
+                    const editable = e.target.closest('[contenteditable="true"]');
+                    if (editable) {
+                        editable.focus();
+                    }
+                }
+            });
+
+            el.addEventListener('pointercancel', () => {
+                tracking = false;
+                moved = false;
             });
         }
 
@@ -1371,7 +1407,8 @@
 
             ['draggable-typography-box', 'draggable-brand-pill'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) el.style.transform = 'translate(0px, 0px)';
+                if (el && el._resetDrag) el._resetDrag();
+                else if (el) el.style.transform = 'translate(0px, 0px)';
             });
 
             clearBgPhoto();
